@@ -1,0 +1,19 @@
+name: MegaTom APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [megatom]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "25"}
+      - name: Build debug APK
+        run: ./gradlew :app:assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: megatom-tv-debug-apk
+          path: "**/build/outputs/apk/debug/*.apk"
+          if-no-files-found: warn
