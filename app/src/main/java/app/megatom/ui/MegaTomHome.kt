@@ -19,10 +19,21 @@ import androidx.compose.ui.unit.dp
 
 // Gerado pela IA MegaTom (Kaggle CPU, Qwen2.5-Coder-0.5B) e revisto/validado antes do commit.
 // Sem fontes nem chaves embutidas: os itens vêm da fonte própria do utilizador.
+// Rótulos vêm de stringResource no chamador (i18n).
 data class MegaItem(val title: String)
+
+data class MegaLabels(
+    val appName: String,
+    val destaque: String,
+    val emAlta: String,
+    val filmes: String,
+    val series: String,
+    val vazio: String,
+)
 
 @Composable
 fun MegaTomHome(
+    labels: MegaLabels,
     destaque: List<MegaItem>,
     emAlta: List<MegaItem>,
     filmes: List<MegaItem>,
@@ -34,20 +45,20 @@ fun MegaTomHome(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(20.dp),
     ) {
-        item { Text("MegaTom", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
-        item { MegaSection("Destaque", destaque) }
-        item { MegaSection("Em alta", emAlta) }
-        item { MegaSection("Filmes", filmes) }
-        item { MegaSection("Séries", series) }
+        item { Text(labels.appName, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold) }
+        item { MegaSection(labels.destaque, labels.vazio, destaque) }
+        item { MegaSection(labels.emAlta, labels.vazio, emAlta) }
+        item { MegaSection(labels.filmes, labels.vazio, filmes) }
+        item { MegaSection(labels.series, labels.vazio, series) }
     }
 }
 
 @Composable
-private fun MegaSection(title: String, items: List<MegaItem>) {
+private fun MegaSection(title: String, vazio: String, items: List<MegaItem>) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Text(title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
         if (items.isEmpty()) {
-            Text("Sem itens da tua fonte.", style = MaterialTheme.typography.bodyMedium)
+            Text(vazio, style = MaterialTheme.typography.bodyMedium)
         } else {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 items(items) { item ->
