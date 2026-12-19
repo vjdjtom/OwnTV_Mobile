@@ -44,6 +44,7 @@ jobs:
             adb shell uiautomator dump /sdcard/ui2.xml; adb pull /sdcard/ui2.xml out/tv-home.xml || true
             adb shell dumpsys activity activities | grep -iE 'topResumed|ResumedActivity' | head -5 | tee out/tv-activity.txt
             adb logcat -d | grep -iE 'FATAL|AndroidRuntime|tv.own.owntv' | tail -50 > out/tv-logcat.txt || true
+            echo '===EVIDENCE==='; cat out/install-mobile.txt out/mobile-activity.txt out/install-tv.txt out/tv-activity.txt; echo '===MOBILE UI TEXT==='; grep -oE 'text="[^"]+"' out/mobile-home.xml | sort -u | head -60; echo '===TV UI TEXT==='; grep -oE 'text="[^"]+"' out/tv-home.xml | sort -u | head -60; echo '===FATAL==='; grep -i FATAL out/mobile-logcat.txt out/tv-logcat.txt || echo sem-fatal
             ls -l out
       - name: Upload evidence
         if: always()
