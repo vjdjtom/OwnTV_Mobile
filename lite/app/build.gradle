@@ -1,0 +1,8 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'app.megatv.lite'
+    compileSdk 36
+    defaultConfig { applicationId 'app.megatv.lite'; minSdk 21; targetSdk 36; versionCode 1; versionName '1.0.0' }
+    buildTypes { release { minifyEnabled true; shrinkResources true } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

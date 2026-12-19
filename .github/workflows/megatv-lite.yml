@@ -1,0 +1,46 @@
+name: MegaTV Lite
+on:
+  push:
+    branches: [megatom]
+    paths: ['lite/**', '.github/workflows/megatv-lite.yml']
+permissions:
+  contents: write
+jobs:
+  lite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - name: Build Lite
+        working-directory: lite
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          ls -lh app/build/outputs/apk/release/
+          cp app/build/outputs/apk/release/app-release-unsigned.apk ../megatom-lite.apk || cp app/build/outputs/apk/release/*.apk ../megatom-lite.apk
+          ls -lh ../megatom-lite.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: megatv-lite-apk, path: megatom-lite.apk }
+      - name: Emulador API 26 Lite
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 26
+          target: google_apis
+          arch: x86_64
+          profile: pixel
+          script: |
+            mkdir -p out
+            adb install -r megatom-lite.apk
+            adb shell am start -W -n app.megatv.lite/.MainActivity | tee out/lite-arranque.txt
+            sleep 12
+            adb exec-out screencap -p > out/lite-inicio.png
+            adb shell uiautomator dump /sdcard/ui.xml; adb pull /sdcard/ui.xml out/lite-ui.xml || true
+            grep -o 'text="[^"]*"' out/lite-ui.xml | head -40 || true
+            adb logcat -d | grep -iE 'FATAL|AndroidRuntime' | tail -20 || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: megatv-lite-evidence, path: out/ }
+      - name: Release Lite
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release create v1.0.0-lite megatom-lite.apk --title 'MegaTV Lite 1.0.0' --notes 'Versao leve MegaTV para qualquer celular Android' || gh release upload v1.0.0-lite megatom-lite.apk --clobber
