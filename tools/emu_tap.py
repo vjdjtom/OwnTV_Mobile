@@ -17,6 +17,11 @@ def tap_edit(idx):
  if len(eds)>idx:
   a,b,c,d=map(int,eds[idx]); tap_xy(a,b,c,d,'edit'+str(idx))
  else: print('sem-edit',idx)
+def tap_title():
+ known={'conta megatv','entraram agora','perfis','minha lista','continuar','premium','canais','downloads','alertas','fechar','entrar','email','senha'}
+ ms=[n for n in nodes(dump()) if n[0] and n[0].lower() not in known and len(n[0])>3 and n[2]>500]
+ print('titulos',len(ms),[m[0] for m in ms[:5]])
+ if ms: tap_xy(ms[0][1],ms[0][2],ms[0][3],ms[0][4],'titulo:'+ms[0][0])
 def texts():
  s=dump(); print('TEXTS:',' | '.join(sorted(set(re.findall(r'text="([^"]+)"',s)))[:40]))
 if __name__=='__main__':
@@ -25,3 +30,4 @@ if __name__=='__main__':
  elif cmd=='taplast': tap_text(sys.argv[2],True)
  elif cmd=='edit': tap_edit(int(sys.argv[2]))
  elif cmd=='texts': texts()
+ elif cmd=='title': tap_title()
