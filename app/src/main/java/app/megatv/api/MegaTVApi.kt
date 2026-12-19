@@ -4,6 +4,7 @@ import java.io.OutputStreamWriter
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
+import org.json.JSONObject
 
 /** Cliente de dados MegaTV: mesma base e endpoints do site. Sem credenciais embutidas. */
 object MegaTVApi {
@@ -44,8 +45,8 @@ object MegaTVApi {
     fun downloads(): Resposta = pedido("/api/downloads")
     fun alertas(): Resposta = pedido("/api/alertas")
 
-    fun pedidoReset(email: String): String = pedido("/api/auth/reset", "POST", JSONObject().put("action", "request").put("email", email).toString())
-    fun confirmarReset(email: String, codigo: String, senha: String): String = pedido("/api/auth/reset", "POST", JSONObject().put("action", "confirm").put("email", email).put("code", codigo).put("password", senha).toString())
+    fun pedidoReset(email: String): Resposta = pedido("/api/auth/reset", "POST", JSONObject().put("action", "request").put("email", email).toString())
+    fun confirmarReset(email: String, codigo: String, senha: String): Resposta = pedido("/api/auth/reset", "POST", JSONObject().put("action", "confirm").put("email", email).put("code", codigo).put("password", senha).toString())
     fun login(email: String, password: String): Resposta {
         val csrf = pedido("/api/auth/csrf")
         val token = Regex("csrfToken[^a-zA-Z0-9]+([a-zA-Z0-9]+)").find(csrf.corpo)?.groupValues?.get(1) ?: ""
