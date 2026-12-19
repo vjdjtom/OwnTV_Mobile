@@ -43,7 +43,7 @@ jobs:
             python3 tools/emu_tap.py tap 'New profile'; sleep 5; python3 tools/emu_tap.py texts
             python3 tools/emu_tap.py tap Continue; sleep 3; python3 tools/emu_tap.py tap Create; sleep 3; python3 tools/emu_tap.py tap 'Start fresh'; sleep 5; python3 tools/emu_tap.py texts
             python3 tools/emu_tap.py tap Done; sleep 3; python3 tools/emu_tap.py tap Finish; sleep 3; python3 tools/emu_tap.py tap Skip; sleep 5; python3 tools/emu_tap.py texts
-            python3 tools/emu_tap.py tap MegaTV; sleep 3; python3 tools/emu_tap.py texts
+            python3 tools/emu_tap.py taplast MegaTV; sleep 3; python3 tools/emu_tap.py texts
             python3 tools/emu_tap.py tap 'Entraram agora'; sleep 10; python3 tools/emu_tap.py texts
             adb exec-out screencap -p > out/mobile-novidades.png
             EMAIL=teste-emu-20261219@example.com; PASS=TesteEmu2026abc; curl -s -X POST -H 'content-type: application/json' -d "{\"email\":\"$EMAIL\",\"password\":\"$PASS\",\"name\":\"Teste Emu\"}" https://megatom.app/api/registar; echo

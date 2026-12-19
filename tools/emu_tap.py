@@ -21,5 +21,10 @@ def texts():
 if __name__=='__main__':
  cmd=sys.argv[1]
  if cmd=='tap': tap_text(sys.argv[2])
+ elif cmd=='taplast':
+  s=dump(); ms=[m for m in re.finditer(r'text="([^"]*)"[^>]*bounds="\\[(\\d+),(\\d+)\\]\\[(\\d+),(\\d+)\\]"',s) if sys.argv[2].lower() in m.group(1).lower()]
+  print('ocorrencias',len(ms))
+  m=ms[-1] if ms else None
+  subprocess.run(['adb','shell','input','tap',str((int(m.group(2))+int(m.group(4)))//2),str((int(m.group(3))+int(m.group(5)))//2)]) if m else print('nao-encontrado')
  elif cmd=='edit': tap_edit(int(sys.argv[2]))
  elif cmd=='texts': texts()
