@@ -1,4 +1,8 @@
 package tv.own.owntv.mobile
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 
 import tv.own.owntv.mobile.ui.nav.windowWidthDp
 import android.Manifest
@@ -194,7 +198,7 @@ androidx.compose.foundation.layout.Box {
 if (megaShow.value) {
 app.megatv.ui.MegaTVPanel { megaShow.value = false }
 } else {
-androidx.compose.material3.Button(onClick = { megaShow.value = true }) {
+androidx.compose.material3.Button(onClick = { megaShow.value = true }, modifier = Modifier.offset(y = 620.dp).padding(16.dp)) {
 androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.megatv_conta))
 } } }
                         // The Settings PIN before a long-press change, when the Settings lock asks for it.

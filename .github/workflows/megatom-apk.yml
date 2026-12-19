@@ -7,8 +7,8 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     env:
-      VERSION_NAME: "3.0.8"
-      VERSION_CODE: "308"
+      VERSION_NAME: "3.0.9"
+      VERSION_CODE: "309"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
