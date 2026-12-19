@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.TextStyle
 import tv.own.owntv.mobile.R
 import java.io.File
 import java.io.FileOutputStream
@@ -37,18 +38,18 @@ fun MegaTVDownloads() {
         } catch (e: CancellationException) { withContext(Dispatchers.Main) { if (estado == 1) estado = 2 } }
           catch (e: Exception) { withContext(Dispatchers.Main) { estado = 4 } } } }
     Column(Modifier.fillMaxWidth().background(Color(0xFF101736), RoundedCornerShape(16.dp)).padding(16.dp)) {
-        BasicText(stringResource(R.string.megatv_dl_titulo), color = Color.White, fontSize = 18.sp)
+        BasicText(stringResource(R.string.megatv_dl_titulo), style = TextStyle(color = Color.White, fontSize = 18.sp))
         Spacer(Modifier.height(8.dp))
         Box(Modifier.fillMaxWidth().height(16.dp).background(Color(0xFF2A335E), RoundedCornerShape(999.dp))) {
             Box(Modifier.fillMaxWidth(pct / 100f).height(16.dp).background(Brush.horizontalGradient(listOf(Color(0xFF00E5FF), Color(0xFF7C4DFF), Color(0xFFFF2EA6))), RoundedCornerShape(999.dp))) }
         Spacer(Modifier.height(8.dp))
-        BasicText(stringResource(R.string.megatv_dl_info, pct, vel, eta), color = Color(0xFF00E5FF))
-        BasicText(stringResource(when (estado) { 1 -> R.string.megatv_dl_baixando; 2 -> R.string.megatv_dl_pausado; 3 -> R.string.megatv_dl_concluido; 4 -> R.string.megatv_dl_erro; else -> R.string.megatv_dl_pronto }), color = Color.White)
+        BasicText(stringResource(R.string.megatv_dl_info, pct, vel, eta), style = TextStyle(color = Color(0xFF00E5FF)))
+        BasicText(stringResource(when (estado) { 1 -> R.string.megatv_dl_baixando; 2 -> R.string.megatv_dl_pausado; 3 -> R.string.megatv_dl_concluido; 4 -> R.string.megatv_dl_erro; else -> R.string.megatv_dl_pronto }), style = TextStyle(color = Color.White))
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(R.string.megatv_dl_baixar, R.string.megatv_dl_pausar, R.string.megatv_dl_continuar, R.string.megatv_dl_cancelar).forEachIndexed { i, res ->
                 Box(Modifier.background(Brush.horizontalGradient(listOf(Color(0xFF00B8D9), Color(0xFF7C4DFF))), RoundedCornerShape(999.dp)).clickable {
                     when (i) { 0, 2 -> baixar(); 1 -> job?.cancel(); 3 -> { estado = 5; job?.cancel(); File(ctx.cacheDir, "abertura-megatom.mp4").delete(); pct = 0; vel = 0; eta = 0 } }
-                }.padding(horizontal = 14.dp, vertical = 8.dp)) { BasicText(stringResource(res), color = Color.White) } } }
+                }.padding(horizontal = 14.dp, vertical = 8.dp)) { BasicText(stringResource(res), style = TextStyle(color = Color.White)) } } }
     }
 }
