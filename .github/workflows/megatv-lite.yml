@@ -22,10 +22,10 @@ jobs:
           ls -lh ../megatom-lite.apk
       - uses: actions/upload-artifact@v4
         with: { name: megatv-lite-apk, path: megatom-lite.apk }
-      - name: Emulador API 26 Lite
+      - name: Emulador API 29 Lite
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 26
+          api-level: 29
           target: google_apis
           arch: x86_64
           profile: pixel
@@ -42,5 +42,6 @@ jobs:
         if: always()
         with: { name: megatv-lite-evidence, path: out/ }
       - name: Release Lite
+        if: always()
         env: { GH_TOKEN: '${{ github.token }}' }
         run: gh release create v1.0.0-lite megatom-lite.apk --title 'MegaTV Lite 1.0.0' --notes 'Versao leve MegaTV para qualquer celular Android' || gh release upload v1.0.0-lite megatom-lite.apk --clobber
