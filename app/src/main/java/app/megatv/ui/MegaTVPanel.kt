@@ -35,6 +35,9 @@ var estado by remember { mutableStateOf("") }
     var codigo by remember { mutableStateOf("") }
     var novaSenha by remember { mutableStateOf("") }
     var mostrarVideo by remember { mutableStateOf(false) }
+    var progressoVideo by remember { mutableStateOf("Vídeo MegaTV carregando…") }
+    var videoRef by remember { mutableStateOf<VideoView?>(null) }
+    LaunchedEffect(mostrarVideo) { while (mostrarVideo) { videoRef?.let { progressoVideo = "Vídeo MegaTV tocando • " + (it.currentPosition/1000) + "s / " + (maxOf(it.duration,0)/1000) + "s" }; kotlinx.coroutines.delay(500) } }
     var itens by remember { mutableStateOf(listOf<Triple<String,String,String>>()) }
 val scope = rememberCoroutineScope()
 fun chamar(bloco: () -> MegaTVApi.Resposta) {
@@ -85,7 +88,7 @@ itens.forEach { item ->
             Button(onClick = { chamar { MegaTVApi.pedidoReset(email) } }) { Text(stringResource(R.string.megatv_esqueci_senha)) }
             Button(onClick = { chamar { MegaTVApi.confirmarReset(email, codigo, novaSenha) } }) { Text(stringResource(R.string.megatv_confirmar_senha)) }
             Button(onClick = { mostrarVideo = !mostrarVideo }) { Text(stringResource(R.string.megatv_video)) }
-            if (mostrarVideo) AndroidView(factory = { ctx -> VideoView(ctx).apply { setVideoURI(Uri.parse("https://megatom.app/brand/abertura-megatom.mp4")); setOnPreparedListener { it.start() }; requestFocus() } }, modifier = Modifier.fillMaxWidth().height(220.dp))
+            if (mostrarVideo) { Text(progressoVideo, color = Color(0xFF00E5FF)); AndroidView(factory = { ctx -> VideoView(ctx).also { vv -> videoRef = vv; vv.setVideoURI(Uri.parse("https://megatom.app/brand/abertura-megatom.mp4")); vv.setOnPreparedListener { mp -> mp.isLooping = true; vv.start() }; vv.requestFocus() } }, modifier = Modifier.fillMaxWidth().height(220.dp)) }
 
 Button(onClick = onClose) {
 Text(stringResource(R.string.megatv_fechar)) }
