@@ -28,8 +28,8 @@ estado = if (r == null) "" else r.codigo.toString() + r.corpo.take(600)
                 val arr: JSONArray = listOf("items","results","profiles","perfis","data","games").firstNotNullOfOrNull { raiz.optJSONArray(it) } ?: JSONArray()
                 (0 until minOf(arr.length(), 20)).mapNotNull { i ->
                     val o = arr.optJSONObject(i) ?: return@mapNotNull null
-                    val titulo = listOf("title","name","titulo","nome").firstNotNullOfOrNull { o.optString(it).takeIf { v -> v.isNotBlank() } } ?: return@mapNotNull null
-                    Triple(titulo, o.optString("mediaType", o.optString("media_type", o.optString("type", "movie"))), o.optString("id", o.optString("tmdbId", "")))
+                    val titulo = o.optString("title").ifBlank { o.optString("name") }.ifBlank { o.optString("titulo") }.ifBlank { o.optString("nome") }; if (titulo.isBlank()) return@mapNotNull null
+                    Triple(titulo, o.optString("mediaType").ifBlank { o.optString("media_type") }.ifBlank { o.optString("type") }.ifBlank { "movie" }, o.optString("id").ifBlank { o.optString("tmdbId") })
                 }
             }.getOrDefault(emptyList())
 } }
