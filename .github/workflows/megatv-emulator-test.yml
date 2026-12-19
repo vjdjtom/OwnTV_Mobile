@@ -1,0 +1,53 @@
+name: MegaTV Emulator Test
+on:
+  workflow_dispatch:
+  push:
+    branches: [megatom]
+    paths: [".github/workflows/megatv-emulator-test.yml"]
+jobs:
+  emu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Download APKs 3.0.6 x86_64
+        run: |
+          curl -sL -o mobile.apk https://github.com/vjdjtom/OwnTV_Mobile/releases/download/v3.0.6/app-x86_64-debug.apk
+          curl -sL -o tv.apk https://github.com/vjdjtom/OwnTV/releases/download/v3.0.6/app-x86_64-debug.apk
+          ls -l *.apk
+      - name: Emulator test mobile and TV
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: true
+          script: |
+            mkdir -p out
+            adb install -r mobile.apk | tee out/install-mobile.txt
+            adb shell monkey -p tv.own.owntv.mobile -c android.intent.category.LAUNCHER 1
+            sleep 25
+            adb exec-out screencap -p > out/mobile-home.png
+            adb shell uiautomator dump /sdcard/ui.xml; adb pull /sdcard/ui.xml out/mobile-home.xml || true
+            adb shell dumpsys activity activities | grep -iE 'topResumed|ResumedActivity' | head -5 | tee out/mobile-activity.txt
+            adb logcat -d | grep -iE 'FATAL|AndroidRuntime|tv.own.owntv' | tail -50 > out/mobile-logcat.txt || true
+            adb install -r tv.apk | tee out/install-tv.txt
+            adb shell monkey -p tv.own.owntv -c android.intent.category.LAUNCHER 1 || adb shell monkey -p tv.own.owntv -c android.intent.category.LEANBACK_LAUNCHER 1
+            sleep 25
+            adb exec-out screencap -p > out/tv-home.png
+            adb shell uiautomator dump /sdcard/ui2.xml; adb pull /sdcard/ui2.xml out/tv-home.xml || true
+            adb shell dumpsys activity activities | grep -iE 'topResumed|ResumedActivity' | head -5 | tee out/tv-activity.txt
+            adb logcat -d | grep -iE 'FATAL|AndroidRuntime|tv.own.owntv' | tail -50 > out/tv-logcat.txt || true
+            ls -l out
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: megatv-emulator-evidence
+          path: out/
