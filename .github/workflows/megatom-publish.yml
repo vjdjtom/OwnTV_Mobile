@@ -1,0 +1,18 @@
+name: MegaTom publish APK
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publicar release 3.0.2
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh run download 50453788047 -n megatom-tv-debug-apk -D apk
+          find apk -type f | sort
+          gh release create v3.0.2 apk/*.apk --title 'MegaTom TV 3.0.2' --notes 'APK 3.0.2 build 302' || gh release upload v3.0.2 apk/*.apk --clobber
