@@ -121,6 +121,11 @@ fun MobileNavHost(
             page(destination.route) {
                 CompositionLocalProvider(LocalNavAnimatedScope provides this) {
                 when (destination) {
+        MobileDestination.HOME -> app.megatv.ui.MegaTVTabScreen("inicio")
+        MobileDestination.LIBRARY -> app.megatv.ui.MegaTVTabScreen("biblioteca")
+        MobileDestination.LIVE -> app.megatv.ui.MegaTVTabScreen("tv")
+        MobileDestination.SPORTS -> app.megatv.ui.MegaTVTabScreen("esportes")
+        MobileDestination.GUIDE -> app.megatv.ui.MegaTVTabScreen("esportes")
                     MobileDestination.MORE -> MoreScreen(
                         scrollToTop = scrollToTop,
                         // A plain push, NOT `navigateToTab`. Downloads and Settings are reached only

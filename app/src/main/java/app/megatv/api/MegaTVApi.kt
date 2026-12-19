@@ -41,6 +41,7 @@ object MegaTVApi {
     fun minhaLista(): Resposta = pedido("/api/minha-lista")
     fun continuar(): Resposta = pedido("/api/progresso")
     fun premium(): Resposta = pedido("/api/premium")
+    fun jogos(dias: Int): Resposta = pedido("/api/jogos?days=" + dias)
     fun canais(): Resposta = pedido("/api/canais")
     fun downloads(): Resposta = pedido("/api/downloads")
     fun alertas(): Resposta = pedido("/api/alertas")

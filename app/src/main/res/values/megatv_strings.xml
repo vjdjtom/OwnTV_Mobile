@@ -20,4 +20,11 @@
     <string name="megatv_msg_trailer_sim">Trailer disponível.</string>
     <string name="megatv_msg_trailer_nao">Trailer não disponível para este título.</string>
     <string name="megatv_msg_feito">Feito.</string>
+    <string name="megatv_aba_inicio">Início</string>
+    <string name="megatv_aba_biblioteca">Biblioteca</string>
+    <string name="megatv_aba_tv">TV ao vivo</string>
+    <string name="megatv_aba_esportes">Esportes</string>
+    <string name="megatv_fonte_site">Dados de megatom.app</string>
+    <string name="megatv_carregando">Carregando…</string>
+    <string name="megatv_vazio">Nada por aqui ainda.</string>
 </resources>

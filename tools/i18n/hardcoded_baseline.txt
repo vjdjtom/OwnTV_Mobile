@@ -7,3 +7,11 @@
 2	app/src/main/java/app/megatv/ui/MegaTVPanel.kt	\0
 1	app/src/main/java/app/megatv/ui/MegaTVPanel.kt	<
 1	app/src/main/java/app/megatv/ui/MegaTVPanel.kt	{}
+3	app/src/main/java/app/megatv/ui/MegaTVTabs.kt	\0
+1	app/src/main/java/app/megatv/ui/MegaTVTabs.kt	movie
+1	app/src/main/java/app/megatv/ui/MegaTVTabs.kt	x
+1	app/src/main/java/app/megatv/ui/MegaTVTabs.kt	·
+1	app/src/main/java/tv/own/owntv/mobile/ui/nav/MobileNavHost.kt	biblioteca
+2	app/src/main/java/tv/own/owntv/mobile/ui/nav/MobileNavHost.kt	esportes
+1	app/src/main/java/tv/own/owntv/mobile/ui/nav/MobileNavHost.kt	inicio
+1	app/src/main/java/tv/own/owntv/mobile/ui/nav/MobileNavHost.kt	tv

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="common_nav_home">Início</string>
+    <string name="common_nav_library">Biblioteca</string>
+    <string name="common_nav_live_tv">TV ao vivo</string>
+    <string name="sports_title">Esportes</string>
+    <string name="common_nav_guide">Guia</string>
+</resources>
