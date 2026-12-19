@@ -124,7 +124,7 @@ open class MainActivity : FragmentActivity() {
      * upright the shell still read the landscape width and kept the side rail.
      */
     override fun attachBaseContext(newBase: android.content.Context) {
-        super.attachBaseContext(newBase)
+        super.attachBaseContext(tv.own.owntv.core.i18n.AppLocale.wrap(newBase, "pt-BR"))
         val locales = AppLocale.wrap(newBase, LocaleStore.from(newBase).readBlocking()).resources.configuration.locales
         applyOverrideConfiguration(android.content.res.Configuration().apply { setLocales(locales) })
     }

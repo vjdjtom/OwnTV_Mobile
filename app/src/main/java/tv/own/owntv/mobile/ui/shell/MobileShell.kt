@@ -161,7 +161,7 @@ fun MobileShell(
         )
         return
     }
-    val gateRequired = profileGateRequired(loadedProfiles)
+    val gateRequired = false // MegaTV: sem onboarding/setup, abre direto na home
     // With no chooser needed (one profile, no PIN) the person using the app has entered as that profile;
     // so adding a second profile keeps them in rather than throwing them to "Who's watching?".
     LaunchedEffect(gateRequired, activeId) { if (!gateRequired) gateSession.unlock(activeId) }

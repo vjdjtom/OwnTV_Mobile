@@ -7,7 +7,7 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     env:
-      VERSION_NAME: "3.0.11"
+      VERSION_NAME: "3.0.12"
       VERSION_CODE: "310"
     steps:
       - uses: actions/checkout@v4

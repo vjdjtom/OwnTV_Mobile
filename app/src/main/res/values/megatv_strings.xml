@@ -13,4 +13,11 @@
     <string name="megatv_esqueci_senha">Esqueci minha senha</string>
     <string name="megatv_confirmar_senha">Confirmar nova senha</string>
     <string name="megatv_video">Vídeo MegaTV</string>
+    <string name="megatv_msg_entre">Entre na sua conta para continuar.</string>
+    <string name="megatv_msg_premium">Conteúdo exclusivo para assinantes Premium.</string>
+    <string name="megatv_msg_nao_encontrado">Não encontramos esse conteúdo.</string>
+    <string name="megatv_msg_algo">Algo correu mal. Tente novamente.</string>
+    <string name="megatv_msg_trailer_sim">Trailer disponível.</string>
+    <string name="megatv_msg_trailer_nao">Trailer não disponível para este título.</string>
+    <string name="megatv_msg_feito">Feito.</string>
 </resources>
