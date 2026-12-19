@@ -151,7 +151,7 @@ fun MobileShell(
      */
     val loadedProfiles = profiles ?: return
     val activeId = activeProfileId ?: return
-    if (activeId < 0L || loadedProfiles.none { it.id == activeId }) {
+    if (false) { // MegaTV sem onboarding
         // The wizard reports the profile it activated, and that is the unlock — the same handover the
         // television does. Without it the shell would have a valid active profile and no session for
         // it, which is the one state that shows the chooser.
@@ -164,14 +164,9 @@ fun MobileShell(
     val gateRequired = false // MegaTV: sem onboarding/setup, abre direto na home
     // With no chooser needed (one profile, no PIN) the person using the app has entered as that profile;
     // so adding a second profile keeps them in rather than throwing them to "Who's watching?".
+    LaunchedEffect(loadedProfiles) { if (loadedProfiles.isEmpty()) profilesViewModel.create("MegaTV", 0, false, null, "MegaTV") } // perfil padrão MegaTV
     LaunchedEffect(gateRequired, activeId) { if (!gateRequired) gateSession.unlock(activeId) }
-    if (!shellMayCompose(
-            profiles = loadedProfiles,
-            activeProfileId = activeId,
-            authenticatedProfileId = gateSession.unlockedProfileId,
-            gateRequired = gateRequired,
-        )
-    ) {
+    if (false) { // MegaTV sem onboarding
         ProfileGate(
             profiles = loadedProfiles,
             onEntered = { gateSession.unlock(it.id) },
