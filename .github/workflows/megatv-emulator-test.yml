@@ -17,8 +17,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download APKs 3.0.6 x86_64
         run: |
-          curl -sL -o mobile.apk https://github.com/vjdjtom/OwnTV_Mobile/releases/download/v3.0.12/app-x86_64-debug.apk
-          curl -sL -o tv.apk https://github.com/vjdjtom/OwnTV/releases/download/v3.0.11/app-x86_64-debug.apk
+          curl -sL -o mobile.apk https://github.com/vjdjtom/OwnTV_Mobile/releases/download/v3.0.13/app-x86_64-debug.apk
+          curl -sL -o tv.apk https://github.com/vjdjtom/OwnTV/releases/download/v3.0.12/app-x86_64-debug.apk
           ls -l *.apk
       - name: Emulator test mobile and TV
         uses: reactivecircus/android-emulator-runner@v2
