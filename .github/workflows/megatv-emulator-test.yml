@@ -38,6 +38,7 @@ jobs:
             python3 tools/emu_tap.py texts
             python3 tools/emu_tap.py tap 'Get Started'; sleep 5; python3 tools/emu_tap.py tap 'I Understand'; sleep 5; python3 tools/emu_tap.py texts
             python3 tools/emu_tap.py tap Continue; sleep 3; python3 tools/emu_tap.py tap Next; sleep 3; python3 tools/emu_tap.py tap Skip; sleep 5; python3 tools/emu_tap.py texts
+            python3 tools/emu_tap.py tap 'I Understand'; sleep 8; python3 tools/emu_tap.py texts
             adb exec-out screencap -p > out/mobile-home2.png
             python3 tools/emu_tap.py tap MegaTV; sleep 3; python3 tools/emu_tap.py texts
             python3 tools/emu_tap.py tap 'Entraram agora'; sleep 10; python3 tools/emu_tap.py texts
