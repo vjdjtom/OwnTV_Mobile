@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <resources>
-    <string name="app_name">MegaTV</string>
-</resources>
+<string name="app_name">MegaTV</string>
+<string name="megatv_email">Email</string><string name="megatv_senha">Senha</string>
+<string name="megatv_entrar">Entrar</string><string name="megatv_perfis">Perfis</string>
+<string name="megatv_lista">Minha lista</string><string name="megatv_continuar">Continuar</string>
+<string name="megatv_premium">Premium</string><string name="megatv_canais">Canais</string>
+<string name="megatv_downloads">Downloads</string><string name="megatv_alertas">Alertas</string>
+<string name="megatv_novidades">Entraram agora</string><string name="megatv_fechar">Fechar</string>
+<string name="megatv_conta">Conta MegaTV</string></resources>

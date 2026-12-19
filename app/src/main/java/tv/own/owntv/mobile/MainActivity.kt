@@ -188,6 +188,15 @@ open class MainActivity : FragmentActivity() {
                         // are the same problem, and the configuration re-reads itself on every
                         // rotation and resize.
                         MobileShell(windowWidthDp = windowWidthDp())
+val megaShow = androidx.compose.runtime.remember {
+androidx.compose.runtime.mutableStateOf(false) }
+androidx.compose.foundation.layout.Box {
+if (megaShow.value) {
+app.megatv.ui.MegaTVPanel { megaShow.value = false }
+} else {
+androidx.compose.material3.Button(onClick = { megaShow.value = true }) {
+androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.app_name))
+} } }
                         // The Settings PIN before a long-press change, when the Settings lock asks for it.
                         tv.own.owntv.mobile.ui.categorylock.MenuChangeGateHost()
                         // "Check TheIntroDB" from any long-press menu.

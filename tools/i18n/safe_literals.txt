@@ -49,6 +49,7 @@
 1	protocol	app/src/main/java/app/megatv/api/MegaTVApi.kt	application/x-www-form-urlencoded
 1	protocol	app/src/main/java/app/megatv/api/MegaTVApi.kt	csrfToken=
 1	protocol	app/src/main/java/app/megatv/api/MegaTVApi.kt	csrfToken[^a-zA-Z0-9]+([a-zA-Z0-9]+)
+4	protocol	app/src/main/java/app/megatv/ui/MegaTVPanel.kt	\0
 1	technical	app/src/main/java/tv/own/owntv/mobile/MainActivity.kt	back
 1	technical	app/src/main/java/tv/own/owntv/mobile/MainActivity.kt	forward
 1	url	app/src/main/java/tv/own/owntv/mobile/MainActivity.kt	https://megatom.app/api/novidades
