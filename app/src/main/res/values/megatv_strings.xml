@@ -27,4 +27,5 @@
     <string name="megatv_fonte_site">Dados de megatom.app</string>
     <string name="megatv_carregando">Carregando…</string>
     <string name="megatv_vazio">Nada por aqui ainda.</string>
+    <string name="megatv_video_tocando">Vídeo MegaTV tocando • %1$ds / %2$ds</string>
 </resources>
