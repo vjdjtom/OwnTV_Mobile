@@ -1,5 +1,7 @@
 package app.megatv.ui
 
+import androidx.compose.ui.graphics.Color
+
 import androidx.compose.foundation.background
 
 import androidx.compose.ui.viewinterop.AndroidView
