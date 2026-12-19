@@ -8,4 +8,9 @@
 <string name="megatv_premium">Premium</string><string name="megatv_canais">Canais</string>
 <string name="megatv_downloads">Downloads</string><string name="megatv_alertas">Alertas</string>
 <string name="megatv_novidades">Entraram agora</string><string name="megatv_fechar">Fechar</string>
-<string name="megatv_conta">Conta MegaTV</string></resources>
+<string name="megatv_conta">Conta MegaTV</string>    <string name="megatv_codigo">Código de recuperação</string>
+    <string name="megatv_nova_senha">Nova senha</string>
+    <string name="megatv_esqueci_senha">Esqueci minha senha</string>
+    <string name="megatv_confirmar_senha">Confirmar nova senha</string>
+    <string name="megatv_video">Vídeo MegaTV</string>
+</resources>

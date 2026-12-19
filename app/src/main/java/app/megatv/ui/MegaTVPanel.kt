@@ -1,4 +1,14 @@
 package app.megatv.ui
+
+import androidx.compose.ui.viewinterop.AndroidView
+
+import androidx.compose.foundation.layout.height
+
+import androidx.compose.foundation.layout.fillMaxWidth
+
+import android.widget.VideoView
+
+import android.net.Uri
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -17,6 +27,9 @@ import tv.own.owntv.mobile.R
 var email by remember { mutableStateOf("") }
 var senha by remember { mutableStateOf("") }
 var estado by remember { mutableStateOf("") }
+    var codigo by remember { mutableStateOf("") }
+    var novaSenha by remember { mutableStateOf("") }
+    var mostrarVideo by remember { mutableStateOf(false) }
     var itens by remember { mutableStateOf(listOf<Triple<String,String,String>>()) }
 val scope = rememberCoroutineScope()
 fun chamar(bloco: () -> MegaTVApi.Resposta) {
@@ -62,6 +75,13 @@ itens.forEach { item ->
             Button(onClick = { chamar { MegaTVApi.detalhe(item.second, item.third.toLongOrNull() ?: 0L) }; chamar { MegaTVApi.trailer(item.second, item.third.toLongOrNull() ?: 0L) } }) { Text(item.first) }
         }
         Text(estado)
+            OutlinedTextField(codigo, { codigo = it }, label = { Text(stringResource(R.string.megatv_codigo)) })
+            OutlinedTextField(novaSenha, { novaSenha = it }, label = { Text(stringResource(R.string.megatv_nova_senha)) }, visualTransformation = PasswordVisualTransformation())
+            Button(onClick = { chamar { MegaTVApi.pedidoReset(email) } }) { Text(stringResource(R.string.megatv_esqueci_senha)) }
+            Button(onClick = { chamar { MegaTVApi.confirmarReset(email, codigo, novaSenha) } }) { Text(stringResource(R.string.megatv_confirmar_senha)) }
+            Button(onClick = { mostrarVideo = !mostrarVideo }) { Text(stringResource(R.string.megatv_video)) }
+            if (mostrarVideo) AndroidView(factory = { ctx -> VideoView(ctx).apply { setVideoURI(Uri.parse("https://megatom.app/brand/abertura-megatom.mp4")); setOnPreparedListener { it.start() }; requestFocus() } }, modifier = Modifier.fillMaxWidth().height(220.dp))
+
 Button(onClick = onClose) {
 Text(stringResource(R.string.megatv_fechar)) }
 } }
