@@ -1,6 +1,8 @@
 name: MegaTom publish APK
 on:
-  workflow_dispatch:
+  push:
+    branches: [megatom]
+    paths: ['.github/workflows/megatom-publish.yml']
 permissions:
   contents: write
   actions: read
