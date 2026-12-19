@@ -24,7 +24,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import app.megatv.R
+import tv.own.owntv.mobile.R
 import app.megatv.api.MegaTVApi
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
