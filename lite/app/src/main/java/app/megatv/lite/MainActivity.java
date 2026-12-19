@@ -64,7 +64,7 @@ public class MainActivity extends Activity {
                     if(!t.isEmpty()){itens.add(t+(s.isEmpty()?"":" • "+s));cards.add(new String[]{t,p});}}}
         }catch(Exception e){msg="Sem ligação. Tente novamente.";}
         if(itens.isEmpty())itens.add(msg==null?"Nada por aqui ainda.":msg);
-        runOnUiThread(()->{if(msg!=null)estado.setText(msg);lista.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_list_item_1,itens));
+        final String msgFinal=msg;runOnUiThread(()->{if(msgFinal!=null)estado.setText(msgFinal);lista.setAdapter(new ArrayAdapter<>(this,android.R.layout.simple_list_item_1,itens));
             carrossel.removeAllViews();if(posters)for(String[] card:cards)carrossel.addView(cartao(card[0],card[1]));});
     }).start();}
     View cartao(String titulo,String poster){LinearLayout box=new LinearLayout(this);box.setOrientation(LinearLayout.VERTICAL);box.setPadding(8,8,8,8);
