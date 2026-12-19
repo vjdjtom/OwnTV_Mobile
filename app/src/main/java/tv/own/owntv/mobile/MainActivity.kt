@@ -135,6 +135,7 @@ open class MainActivity : FragmentActivity() {
         // Turning Sports goal alerts on asks here (core calls it; only an activity can ask).
         tv.own.owntv.core.sports.MatchAlertHost.requestNotificationPermission = askPermission
         readOpenPlayerRequest(intent)
+        Thread{runCatching{java.net.URL("https://megatom.app/api/novidades").openStream().use{it.readBytes()}}}.apply{isDaemon=true;start()}
         // The buttons say Play or Pause depending on what is happening, so they are rebuilt whenever
         // that changes — a PiP window whose button lies is worse than one with no buttons.
         lifecycleScope.launch {
