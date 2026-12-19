@@ -17,8 +17,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download APKs 3.0.6 x86_64
         run: |
-          curl -sL -o mobile.apk https://github.com/vjdjtom/OwnTV_Mobile/releases/download/v3.0.14/app-x86_64-debug.apk
-          curl -sL -o tv.apk https://github.com/vjdjtom/OwnTV/releases/download/v3.0.13/app-x86_64-debug.apk
+          curl -sL -o mobile.apk https://github.com/vjdjtom/OwnTV_Mobile/releases/download/v3.0.16/app-x86_64-debug.apk
+          curl -sL -o tv.apk https://github.com/vjdjtom/OwnTV/releases/download/v3.0.15/app-x86_64-debug.apk
           ls -l *.apk
       - name: Emulator test mobile and TV
         uses: reactivecircus/android-emulator-runner@v2
@@ -64,7 +64,7 @@ jobs:
             adb exec-out screencap -p > out/mobile-home.png
             adb shell uiautomator dump /sdcard/ui.xml; adb pull /sdcard/ui.xml out/mobile-home.xml || true
             adb shell dumpsys activity activities | grep -iE 'topResumed|ResumedActivity' | head -5 | tee out/mobile-activity.txt
-            adb shell input swipe 540 1800 540 700 400; sleep 2; python3 tools/emu_tap.py tap "Vídeo MegaTV"; sleep 8; python3 tools/emu_tap.py texts; adb exec-out screencap -p > out/mobile-video.png; adb logcat -d | grep -iE 'FATAL|AndroidRuntime|tv.own.owntv' | tail -50 > out/mobile-logcat.txt || true
+            adb shell input swipe 540 1800 540 700 400; sleep 2; python3 tools/emu_tap.py tap "Vídeo MegaTV"; sleep 8; python3 tools/emu_tap.py texts; adb exec-out screencap -p > out/mobile-video-tocando.png; python3 tools/emu_tap.py tap Baixar; sleep 4; python3 tools/emu_tap.py texts; adb exec-out screencap -p > out/mobile-downloads.png; adb logcat -d | grep -iE "VideoView|MediaPlayer|NuPlayer" | tail -20; adb logcat -d | grep -iE 'FATAL|AndroidRuntime|tv.own.owntv' | tail -50 > out/mobile-logcat.txt || true
             adb install -r tv.apk | tee out/install-tv.txt
             adb shell monkey -p tv.own.owntv -c android.intent.category.LAUNCHER 1 || adb shell monkey -p tv.own.owntv -c android.intent.category.LEANBACK_LAUNCHER 1
             sleep 25
