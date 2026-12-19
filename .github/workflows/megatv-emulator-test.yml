@@ -14,6 +14,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      - uses: actions/checkout@v4
       - name: Download APKs 3.0.6 x86_64
         run: |
           curl -sL -o mobile.apk https://github.com/vjdjtom/OwnTV_Mobile/releases/download/v3.0.6/app-x86_64-debug.apk
@@ -31,8 +32,23 @@ jobs:
           script: |
             mkdir -p out
             adb install -r mobile.apk | tee out/install-mobile.txt
+            adb shell pm grant tv.own.owntv.mobile android.permission.POST_NOTIFICATIONS || true
             adb shell monkey -p tv.own.owntv.mobile -c android.intent.category.LAUNCHER 1
-            sleep 25
+            sleep 20
+            python3 tools/emu_tap.py texts
+            python3 tools/emu_tap.py tap MegaTV; sleep 3; python3 tools/emu_tap.py texts
+            python3 tools/emu_tap.py tap 'Entraram agora'; sleep 10; python3 tools/emu_tap.py texts
+            adb exec-out screencap -p > out/mobile-novidades.png
+            EMAIL=teste-emu-20261219@example.com; PASS=TesteEmu2026abc; curl -s -X POST -H 'content-type: application/json' -d "{\"email\":\"$EMAIL\",\"password\":\"$PASS\",\"name\":\"Teste Emu\"}" https://megatom.app/api/registar; echo
+            python3 tools/emu_tap.py edit 0; adb shell input text $EMAIL; python3 tools/emu_tap.py edit 1; adb shell input text $PASS; adb shell input keyevent 111
+            python3 tools/emu_tap.py tap Entrar; sleep 8; python3 tools/emu_tap.py texts
+            python3 tools/emu_tap.py tap Perfis; sleep 6; python3 tools/emu_tap.py texts
+            python3 tools/emu_tap.py tap 'Minha lista'; sleep 6; python3 tools/emu_tap.py texts
+            python3 tools/emu_tap.py tap Continuar; sleep 6; python3 tools/emu_tap.py texts
+            python3 tools/emu_tap.py tap Canais; sleep 6; python3 tools/emu_tap.py texts
+            python3 tools/emu_tap.py tap Downloads; sleep 6; python3 tools/emu_tap.py texts
+            python3 tools/emu_tap.py tap Premium; sleep 6; python3 tools/emu_tap.py texts
+            adb exec-out screencap -p > out/mobile-painel.png
             adb exec-out screencap -p > out/mobile-home.png
             adb shell uiautomator dump /sdcard/ui.xml; adb pull /sdcard/ui.xml out/mobile-home.xml || true
             adb shell dumpsys activity activities | grep -iE 'topResumed|ResumedActivity' | head -5 | tee out/mobile-activity.txt
