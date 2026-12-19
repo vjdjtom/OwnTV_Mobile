@@ -2,7 +2,6 @@
 <resources>
     <string name="app_icon_restart_message">You chose a new icon and logo. They take effect after MegaTV restarts.</string>
     <string name="app_icon_restart_title">Restart MegaTV?</string>
-    <string name="app_name">MegaTV</string>
     <string name="auto_start_notification_text">MegaTV opens when the TV wakes up</string>
     <string name="common_own_tv_user">MegaTV User</string>
     <string name="companion_add_page_title">MegaTV \u2014 Add source</string>
