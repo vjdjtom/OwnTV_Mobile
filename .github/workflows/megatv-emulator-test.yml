@@ -33,7 +33,7 @@ jobs:
             mkdir -p out
             adb install -r mobile.apk | tee out/install-mobile.txt
             adb shell pm grant tv.own.owntv.mobile android.permission.POST_NOTIFICATIONS || true
-            adb shell monkey -p tv.own.owntv.mobile -c android.intent.category.LAUNCHER 1
+            adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher || true; adb shell am force-stop com.google.android.apps.nexuslauncher || true; adb shell monkey -p tv.own.owntv.mobile -c android.intent.category.LAUNCHER 1
             sleep 25
             python3 tools/emu_tap.py tap Wait; sleep 5; python3 tools/emu_tap.py tap Wait; sleep 5
             python3 tools/emu_tap.py texts
