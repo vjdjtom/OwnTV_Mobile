@@ -9,17 +9,29 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import app.megatv.api.MegaTVApi
+import org.json.JSONArray
+import org.json.JSONObject
 import kotlinx.coroutines.*
 import tv.own.owntv.mobile.R
 @Composable fun MegaTVPanel(onClose: () -> Unit) {
 var email by remember { mutableStateOf("") }
 var senha by remember { mutableStateOf("") }
 var estado by remember { mutableStateOf("") }
+    var itens by remember { mutableStateOf(listOf<Triple<String,String,String>>()) }
 val scope = rememberCoroutineScope()
 fun chamar(bloco: () -> MegaTVApi.Resposta) {
 scope.launch {
 val r = withContext(Dispatchers.IO) { runCatching { bloco() }.getOrNull() }
 estado = if (r == null) "" else r.codigo.toString() + r.corpo.take(600)
+            itens = runCatching {
+                val raiz = JSONObject(r?.corpo ?: "{}")
+                val arr: JSONArray = listOf("items","results","profiles","perfis","data","games").firstNotNullOfOrNull { raiz.optJSONArray(it) } ?: JSONArray()
+                (0 until minOf(arr.length(), 20)).mapNotNull { i ->
+                    val o = arr.optJSONObject(i) ?: return@mapNotNull null
+                    val titulo = listOf("title","name","titulo","nome").firstNotNullOfOrNull { o.optString(it).takeIf { v -> v.isNotBlank() } } ?: return@mapNotNull null
+                    Triple(titulo, o.optString("mediaType", o.optString("media_type", o.optString("type", "movie"))), o.optString("id", o.optString("tmdbId", "")))
+                }
+            }.getOrDefault(emptyList())
 } }
 Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp)) {
 Text(stringResource(R.string.megatv_conta))
@@ -46,7 +58,10 @@ Button(onClick = { chamar { MegaTVApi.downloads() } }) {
 Text(stringResource(R.string.megatv_downloads)) }
 Button(onClick = { chamar { MegaTVApi.alertas() } }) {
 Text(stringResource(R.string.megatv_alertas)) }
-Text(estado)
+itens.forEach { item ->
+            Button(onClick = { chamar { MegaTVApi.detalhe(item.second, item.third) }; chamar { MegaTVApi.trailer(item.second, item.third) } }) { Text(item.first) }
+        }
+        Text(estado)
 Button(onClick = onClose) {
 Text(stringResource(R.string.megatv_fechar)) }
 } }
