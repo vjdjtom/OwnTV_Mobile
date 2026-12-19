@@ -83,7 +83,8 @@ Text(stringResource(R.string.megatv_alertas)) }
 itens.forEach { item ->
             Button(onClick = { chamar { MegaTVApi.detalhe(item.second, item.third.toLongOrNull() ?: 0L) }; chamar { MegaTVApi.trailer(item.second, item.third.toLongOrNull() ?: 0L) } }) { Text(item.first) }
         }
-        Text(estado)
+        MegaTVDownloads()
+            Text(estado)
             OutlinedTextField(codigo, { codigo = it }, label = { Text(stringResource(R.string.megatv_codigo)) })
             OutlinedTextField(novaSenha, { novaSenha = it }, label = { Text(stringResource(R.string.megatv_nova_senha)) }, visualTransformation = PasswordVisualTransformation())
             Button(onClick = { chamar { MegaTVApi.pedidoReset(email) } }) { Text(stringResource(R.string.megatv_esqueci_senha)) }

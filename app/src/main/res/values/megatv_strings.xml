@@ -28,4 +28,15 @@
     <string name="megatv_carregando">Carregando…</string>
     <string name="megatv_vazio">Nada por aqui ainda.</string>
     <string name="megatv_video_tocando">Vídeo MegaTV tocando • %1$ds / %2$ds</string>
+    <string name="megatv_dl_titulo">Downloads Premium • Abertura MegaTV</string>
+    <string name="megatv_dl_info">%1$d%% • %2$d KB/s • %3$ds restantes</string>
+    <string name="megatv_dl_pronto">Pronto para baixar</string>
+    <string name="megatv_dl_baixando">Baixando…</string>
+    <string name="megatv_dl_pausado">Pausado — toque Continuar</string>
+    <string name="megatv_dl_concluido">Download concluído ✓</string>
+    <string name="megatv_dl_erro">Não foi possível baixar. Tente novamente.</string>
+    <string name="megatv_dl_baixar">Baixar</string>
+    <string name="megatv_dl_pausar">Pausar</string>
+    <string name="megatv_dl_continuar">Continuar</string>
+    <string name="megatv_dl_cancelar">Cancelar</string>
 </resources>
