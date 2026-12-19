@@ -11,10 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Publicar release 3.0.13
+      - name: Publicar release 3.0.14
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh run download 50509678278 -n megatv-debug-apk -D apk
+          gh run download 50514238212 -n megatv-debug-apk -D apk
           find apk -type f | sort
-          gh release upload v3.0.13 $(find apk -name '*.apk') --clobber || gh release create v3.0.13 $(find apk -name '*.apk') --title 'MegaTV 3.0.13' --notes 'MegaTV Android 3.0.13'
+          gh release upload v3.0.14 $(find apk -name '*.apk') --clobber || gh release create v3.0.14 $(find apk -name '*.apk') --title 'MegaTV 3.0.14' --notes 'MegaTV Android 3.0.14'
