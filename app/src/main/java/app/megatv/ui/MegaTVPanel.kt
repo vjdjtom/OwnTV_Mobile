@@ -59,7 +59,7 @@ Text(stringResource(R.string.megatv_downloads)) }
 Button(onClick = { chamar { MegaTVApi.alertas() } }) {
 Text(stringResource(R.string.megatv_alertas)) }
 itens.forEach { item ->
-            Button(onClick = { chamar { MegaTVApi.detalhe(item.second, item.third) }; chamar { MegaTVApi.trailer(item.second, item.third) } }) { Text(item.first) }
+            Button(onClick = { chamar { MegaTVApi.detalhe(item.second, item.third.toLongOrNull() ?: 0L) }; chamar { MegaTVApi.trailer(item.second, item.third.toLongOrNull() ?: 0L) } }) { Text(item.first) }
         }
         Text(estado)
 Button(onClick = onClose) {
