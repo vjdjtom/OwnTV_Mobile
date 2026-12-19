@@ -194,8 +194,8 @@ androidx.compose.foundation.layout.Box {
 if (megaShow.value) {
 app.megatv.ui.MegaTVPanel { megaShow.value = false }
 } else {
-androidx.compose.material3.Button(onClick = { megaShow.value = true }) {
-androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.app_name))
+androidx.compose.material3.Button(onClick = { megaShow.value = true }, modifier = androidx.compose.ui.Modifier.fillMaxWidth().padding(16.dp)) {
+androidx.compose.material3.Text(androidx.compose.ui.res.stringResource(R.string.megatv_conta))
 } } }
                         // The Settings PIN before a long-press change, when the Settings lock asks for it.
                         tv.own.owntv.mobile.ui.categorylock.MenuChangeGateHost()
