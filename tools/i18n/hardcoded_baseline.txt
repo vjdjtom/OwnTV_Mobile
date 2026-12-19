@@ -5,4 +5,5 @@
 # Format: <count>\t<relative path>\t<content with \t/\n escaped>
 
 2	app/src/main/java/app/megatv/ui/MegaTVPanel.kt	\0
+1	app/src/main/java/app/megatv/ui/MegaTVPanel.kt	<
 1	app/src/main/java/app/megatv/ui/MegaTVPanel.kt	{}
