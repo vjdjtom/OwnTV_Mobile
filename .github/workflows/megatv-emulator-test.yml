@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download APKs 3.0.6 x86_64
         run: |
-          curl -sL -o mobile.apk https://github.com/vjdjtom/OwnTV_Mobile/releases/download/v3.0.9/app-x86_64-debug.apk
+          curl -sL -o mobile.apk https://github.com/vjdjtom/OwnTV_Mobile/releases/download/v3.0.10/app-x86_64-debug.apk
           curl -sL -o tv.apk https://github.com/vjdjtom/OwnTV/releases/download/v3.0.9/app-x86_64-debug.apk
           ls -l *.apk
       - name: Emulator test mobile and TV
@@ -45,6 +45,8 @@ jobs:
             python3 tools/emu_tap.py tap Done; sleep 3; python3 tools/emu_tap.py tap Finish; sleep 3; python3 tools/emu_tap.py tap Skip; sleep 5; python3 tools/emu_tap.py texts
             python3 tools/emu_tap.py taplast Conta; sleep 3; python3 tools/emu_tap.py texts
             python3 tools/emu_tap.py tap 'Entraram agora'; sleep 10; python3 tools/emu_tap.py texts
+            python3 tools/emu_tap.py title; sleep 10; python3 tools/emu_tap.py texts
+            adb exec-out screencap -p > out/mobile-detalhe.png
             adb exec-out screencap -p > out/mobile-novidades.png
             EMAIL=teste-emu-20261219@example.com; PASS=TesteEmu2026abc; curl -s -X POST -H 'content-type: application/json' -d "{\"email\":\"$EMAIL\",\"password\":\"$PASS\",\"name\":\"Teste Emu\"}" https://megatom.app/api/registar; echo
             python3 tools/emu_tap.py edit 0; adb shell input text teste-emu-20261219@example.com; python3 tools/emu_tap.py edit 1; adb shell input text TesteEmu2026abc; adb shell input keyevent 111
@@ -63,6 +65,8 @@ jobs:
             adb install -r tv.apk | tee out/install-tv.txt
             adb shell monkey -p tv.own.owntv -c android.intent.category.LAUNCHER 1 || adb shell monkey -p tv.own.owntv -c android.intent.category.LEANBACK_LAUNCHER 1
             sleep 25
+            adb shell input keyevent 19; sleep 1; adb shell input keyevent 19; sleep 1; adb shell input keyevent 22; sleep 1; adb shell input keyevent 66; sleep 6; python3 tools/emu_tap.py texts
+            adb exec-out screencap -p > out/tv-dpad.png
             adb exec-out screencap -p > out/tv-home.png
             adb shell uiautomator dump /sdcard/ui2.xml; adb pull /sdcard/ui2.xml out/tv-home.xml || true
             adb shell dumpsys activity activities | grep -iE 'topResumed|ResumedActivity' | head -5 | tee out/tv-activity.txt
