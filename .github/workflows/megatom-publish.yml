@@ -15,6 +15,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh run download 50495804382 -n megatv-debug-apk -D apk
+          gh run download 50497715952 -n megatv-debug-apk -D apk
           find apk -type f | sort
-          gh release create v3.0.8 $(find apk -name '*.apk') --title 'MegaTV 3.0.6' --notes 'MegaTV Android 3.0.6'
+          gh release create v3.0.9 $(find apk -name '*.apk') --title 'MegaTV 3.0.6' --notes 'MegaTV Android 3.0.6'
