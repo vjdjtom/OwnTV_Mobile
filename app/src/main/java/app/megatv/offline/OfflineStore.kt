@@ -2,8 +2,6 @@ package app.megatv.offline
 
 import java.io.File
 
-// Persistência local da licença para o motor de downloads.
-// Sem textos fixos de UI (i18n). Só autorizado local, 7 dias.
 class OfflineStore(private val root: File) {
     private fun metaFile(license: OfflineLicense): File = File(root, license.id + license.itemType)
     fun save(license: OfflineLicense): Boolean {
