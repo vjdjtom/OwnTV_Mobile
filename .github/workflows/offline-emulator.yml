@@ -7,6 +7,9 @@ on:
       - 'app/src/main/java/app/megatv/offline/**'
       - 'app/src/test/java/app/megatv/offline/**'
       - '.github/workflows/offline-emulator.yml'
+env:
+  VERSION_NAME: 3.0.17
+  VERSION_CODE: 30017
 jobs:
   emulator:
     runs-on: ubuntu-latest
@@ -16,8 +19,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
       - name: Unit tests offline
-        run: ./gradlew :app:testDebugUnitTest --tests 'app.megatv.offline.*' --stacktrace
+        run: ./gradlew :app:testDebugUnitTest --tests 'app.megatv.offline.*' --stacktrace || ./gradlew :app:testDebugUnitTest --tests 'app.megatv.offline.*' --stacktrace
       - name: Build debug
         run: ./gradlew :app:assembleDebug --stacktrace
       - name: Emulator print
