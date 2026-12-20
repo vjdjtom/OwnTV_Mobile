@@ -7,12 +7,20 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     env:
-      VERSION_NAME: "3.0.16"
-      VERSION_CODE: "310"
+      VERSION_NAME: "3.0.17"
+      VERSION_CODE: "311"
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: vjdjtom/OwnTV_Core
+          path: OwnTV_Core-checkout
+      - name: Ligar núcleo corrigido
+        run: mv OwnTV_Core-checkout ../OwnTV_Core
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17'}
+      - name: Testes offline
+        run: ./gradlew :app:testDebugUnitTest --tests 'app.megatv.offline.*' --stacktrace
       - name: Build debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
