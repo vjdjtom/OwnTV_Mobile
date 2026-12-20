@@ -1,0 +1,41 @@
+name: Offline emulator prints
+on:
+  workflow_dispatch:
+  push:
+    branches: [megatom]
+    paths:
+      - 'app/src/main/java/app/megatv/offline/**'
+      - 'app/src/test/java/app/megatv/offline/**'
+      - '.github/workflows/offline-emulator.yml'
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Unit tests offline
+        run: ./gradlew :app:testDebugUnitTest --tests 'app.megatv.offline.*' --stacktrace
+      - name: Build debug
+        run: ./gradlew :app:assembleDebug --stacktrace
+      - name: Emulator print
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          script: |
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb shell monkey -p tv.own.owntv.mobile -c android.intent.category.LAUNCHER 1
+            sleep 8
+            adb exec-out screencap -p > offline-home.png
+            adb logcat -d > logcat.txt
+            if grep -q 'FATAL EXCEPTION' logcat.txt; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: offline-prints
+          path: |
+            offline-home.png
+            logcat.txt
+            app/build/outputs/apk/debug/app-debug.apk
