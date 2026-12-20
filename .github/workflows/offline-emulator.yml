@@ -27,6 +27,7 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
+          arch: x86_64
           script: |
             APK=$(find app/build/outputs/apk -name '*.apk' | head -1); echo $APK; adb install -r $APK
             adb shell monkey -p tv.own.owntv.mobile -c android.intent.category.LAUNCHER 1
