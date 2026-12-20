@@ -10,12 +10,11 @@ env:
 jobs:
   emulator:
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
-        with:
-          repository: vjdjtom/OwnTV_Core
-          path: OwnTV_Core-checkout
+        with: {repository: vjdjtom/OwnTV_Core, path: OwnTV_Core-checkout}
       - run: mv OwnTV_Core-checkout ../OwnTV_Core
       - uses: actions/setup-java@v4
         with: {distribution: temurin, java-version: '17', cache: gradle}
@@ -23,11 +22,21 @@ jobs:
         run: ./gradlew :app:testDebugUnitTest --tests 'app.megatv.offline.*' --stacktrace
       - name: Build debug
         run: ./gradlew :app:assembleDebug --stacktrace
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
       - name: Emulator print
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          api-level: 30
           arch: x86_64
+          target: google_apis
+          profile: Nexus 6
+          disable-animations: true
+          emulator-boot-timeout: 900
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: |
             APK=$(find app/build/outputs/apk -name '*.apk' | head -1); echo $APK; adb install -r $APK
             adb shell monkey -p tv.own.owntv.mobile -c android.intent.category.LAUNCHER 1
