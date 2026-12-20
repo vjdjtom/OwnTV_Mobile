@@ -1,5 +1,6 @@
 name: MegaTV Lite
 on:
+  workflow_dispatch:
   push:
     branches: [megatom]
     paths: ['lite/**', '.github/workflows/megatv-lite.yml']
