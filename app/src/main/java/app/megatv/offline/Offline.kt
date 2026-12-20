@@ -46,15 +46,26 @@ class OfflineManager(private val root: File) {
     fun usedBytes(): Long = root.walkTopDown().filter { it.isFile }.sumOf { it.length() }
 }
 
+// Rótulos vêm do chamador já localizados (i18n do app).
 @Composable
-fun DownloadsScreen(licenses: List<OfflineLicense>, onDelete: (OfflineLicense) -> Unit) {
+fun DownloadsScreen(
+    licenses: List<OfflineLicense>,
+    title: String,
+    subtitle: String,
+    emptyLabel: String,
+    deleteLabel: String,
+    daysLabel: (Long) -> String,
+    onDelete: (OfflineLicense) -> Unit,
+) {
     Column(Modifier.padding(16.dp)) {
-        Text("Downloads offline")
-        Text("Só conteúdo autorizado local. Expira em 7 dias e apaga automaticamente.")
-        if (licenses.isEmpty()) Text("Sem downloads")
+        Text(title)
+        Text(subtitle)
+        if (licenses.isEmpty()) Text(emptyLabel)
         for (license in licenses) {
-            Text(license.itemId + " · " + license.quality + " · expira em " + license.daysRemaining() + " dias")
-            Button(onClick = { onDelete(license) }) { Text("Apagar") }
+            Text(license.itemId)
+            Text(license.quality)
+            Text(daysLabel(license.daysRemaining()))
+            Button(onClick = { onDelete(license) }) { Text(deleteLabel) }
         }
     }
 }
