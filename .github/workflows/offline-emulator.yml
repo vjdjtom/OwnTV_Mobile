@@ -3,25 +3,24 @@ on:
   workflow_dispatch:
   push:
     branches: [megatom]
-    paths:
-      - 'app/src/main/java/app/megatv/offline/**'
-      - 'app/src/test/java/app/megatv/offline/**'
-      - '.github/workflows/offline-emulator.yml'
+    paths: ['.github/workflows/offline-emulator.yml']
 env:
-  VERSION_NAME: 3.0.17
-  VERSION_CODE: 30017
+  VERSION_NAME: "3.0.17"
+  VERSION_CODE: "311"
 jobs:
   emulator:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
         with:
-          distribution: temurin
-          java-version: '17'
-          cache: gradle
+          repository: vjdjtom/OwnTV_Core
+          path: OwnTV_Core-checkout
+      - run: mv OwnTV_Core-checkout ../OwnTV_Core
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17', cache: gradle}
       - name: Unit tests offline
-        run: ./gradlew :app:testDebugUnitTest --tests 'app.megatv.offline.*' --stacktrace || ./gradlew :app:testDebugUnitTest --tests 'app.megatv.offline.*' --stacktrace
+        run: ./gradlew :app:testDebugUnitTest --tests 'app.megatv.offline.*' --stacktrace
       - name: Build debug
         run: ./gradlew :app:assembleDebug --stacktrace
       - name: Emulator print
@@ -29,9 +28,9 @@ jobs:
         with:
           api-level: 34
           script: |
-            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            APK=$(find app/build/outputs/apk -name '*.apk' | head -1); echo $APK; adb install -r $APK
             adb shell monkey -p tv.own.owntv.mobile -c android.intent.category.LAUNCHER 1
-            sleep 8
+            sleep 10
             adb exec-out screencap -p > offline-home.png
             adb logcat -d > logcat.txt
             if grep -q 'FATAL EXCEPTION' logcat.txt; then exit 1; fi
@@ -42,4 +41,3 @@ jobs:
           path: |
             offline-home.png
             logcat.txt
-            app/build/outputs/apk/debug/app-debug.apk
