@@ -32,7 +32,7 @@ object OfflineExpiry {
 }
 
 class OfflineManager(private val root: File) {
-    fun fileFor(license: OfflineLicense): File = File(root, license.itemId + ".offline")
+    fun fileFor(license: OfflineLicense): File = File(root, license.id)
     fun canStart(license: OfflineLicense, wifiOnly: Boolean, onWifi: Boolean): Boolean =
         license.canDownload() && !license.isExpired() && (!wifiOnly || onWifi)
     fun purgeExpired(licenses: List<OfflineLicense>, now: Long = System.currentTimeMillis()): Int {
